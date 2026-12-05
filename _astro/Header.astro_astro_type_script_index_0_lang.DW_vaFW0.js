@@ -1,0 +1,1 @@
+import{_ as e,u as t}from"./api.CWUr5Awq.js";var n=document.querySelector(`[data-authed]`),r=document.querySelector(`[data-guest]`);t()?await e()?(n&&(n.style.display=``),r&&(r.style.display=`none`)):(n&&(n.style.display=`none`),r&&(r.style.display=``)):r&&(r.style.display=``);

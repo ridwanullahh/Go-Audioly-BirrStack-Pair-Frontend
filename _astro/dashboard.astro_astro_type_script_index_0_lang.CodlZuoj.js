@@ -1,0 +1,20 @@
+import{a as e,c as t,g as n,i as r,o as i}from"./api.CWUr5Awq.js";import{t as a}from"./auth-guard.B8SdfO0o.js";a();var o=t()||await d(),s=document.getElementById(`user-name`);s&&(s.textContent=o?.name||`User`);var c=document.getElementById(`stats-grid`),l=await n(`/api/subscriptions/status`).then(async e=>e.ok?e:await n(`/api/user/profile`).then(e=>({ok:!0,data:{user:e.ok?e.data?.user:null}}))).catch(()=>({ok:!1})),u=l?.ok?l.data?.subscription||l.data?.user&&null:null;if(u&&u.charactersLimit){let e=(e,t,n,r)=>`<div class="glass rounded-2xl p-5">
+        <div class="text-xs text-muted-foreground mb-1">${e}</div>
+        <div class="text-lg font-bold mb-2">${t} <span class="text-xs font-normal text-muted-foreground">/ ${n}</span></div>
+        <div class="h-2 rounded-full bg-muted overflow-hidden"><div class="${r} h-full rounded-full" style="width:${Math.min(100,t/n*100)}%"></div></div>
+      </div>`;c.innerHTML=e(`Characters`,u.charactersUsed??0,u.charactersLimit??5e4,`bg-primary`)+e(`Audio Minutes`,u.audioMinutesUsed??0,u.audioMinutesLimit??30,`bg-accent`)+e(`Storage`,u.storageUsed??0,u.storageLimit??104857600,`bg-primary`)}else c.innerHTML=`<div class="glass rounded-2xl p-5 sm:col-span-3 text-sm text-muted-foreground">
+      Usage stats are served live by the fleet. No subscription snapshot is stored client-side
+      ${l?.ok?`— the fleet subscription endpoint did not return usage data yet.`:`— the fleet subscription endpoint is not reachable right now.`}
+    </div>`;try{let t=await i(`/api/playlists/list`),n=(t?.playlists||t||[]).slice(0,5),a=document.getElementById(`recent-playlists`);n.length?a.innerHTML=n.map(t=>`
+        <a href="/playlists/?id=${encodeURIComponent(t.id)}" class="glass rounded-2xl p-4 flex items-center gap-3 hover:shadow-md transition-all">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">♪</div>
+          <div class="flex-1 min-w-0"><div class="font-medium truncate">${r(t.name)}</div>
+          <div class="text-xs text-muted-foreground">${t.audioIds?.length||t.itemCount||0} items · ${e(t._created_at)}</div></div>
+        </a>`).join(``):a.innerHTML=`<div class="glass rounded-2xl p-4 text-sm text-muted-foreground">No playlists yet. <a href="/playlists" class="text-primary hover:underline">Create your first →</a></div>`}catch(e){document.getElementById(`recent-playlists`).innerHTML=`<div class="glass rounded-2xl p-4 text-sm text-muted-foreground">Playlists could not be loaded from the fleet API: ${r(e.message)}</div>`}(async()=>{let t=await n(`/api/audio/list`).catch(()=>({ok:!1})),i=document.getElementById(`recent-audio`);t.ok&&Array.isArray(t.data?.audio||t.data)&&(t.data?.audio||t.data)?.length?i.innerHTML=(t.data?.audio||t.data).slice(0,5).map(t=>`
+        <a href="/play/?id=${encodeURIComponent(t.id)}" class="glass rounded-2xl p-4 flex items-center gap-3 hover:shadow-md transition-all">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center flex-shrink-0">▶</div>
+          <div class="flex-1 min-w-0"><div class="font-medium truncate">${r(t.title||`Untitled`)}</div>
+          <div class="text-xs text-muted-foreground">${e(t._created_at)}</div></div>
+        </a>`).join(``):i.innerHTML=`<div class="glass rounded-2xl p-4 text-sm text-muted-foreground">
+        Your audio library is served live by the fleet API. ${t.ok&&!t.data?`No audio yet — <a href="/create" class="text-primary hover:underline">create your first conversion →</a>`:`The fleet audio listing endpoint is not reachable right now; try again shortly or go to <a href="/create" class="text-primary hover:underline">Create</a>.`}
+      </div>`})();async function d(){let e=window.location.pathname+window.location.search;return window.location.href=`/login?next=`+encodeURIComponent(e),{}}

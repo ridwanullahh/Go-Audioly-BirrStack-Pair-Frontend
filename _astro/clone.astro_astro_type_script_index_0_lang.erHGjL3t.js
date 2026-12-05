@@ -1,0 +1,8 @@
+import{_ as e,a as t,c as n,g as r,i}from"./api.CWUr5Awq.js";import{t as a}from"./auth-guard.B8SdfO0o.js";a();var o=document.getElementById(`clone-guard`),s=document.getElementById(`clone-form-wrap`),c=document.getElementById(`clones-status`),l=document.getElementById(`clones-list`);(async()=>{if(!(n()&&await e())){o.classList.remove(`animate-pulse`),o.innerHTML=`You need to be signed in to clone voices. Redirecting to <a href="/login?next=%2Fvoices%2Fclone" class="text-primary hover:underline">login</a>…`;return}o.classList.add(`hidden`),s.classList.remove(`hidden`);let a=await r(`/api/voice-clones/list`);if(!a.ok){c.classList.remove(`animate-pulse`),c.innerHTML=`Could not load clones from the fleet API (${i(a.error)}).`;return}let u=a.data?.clones||a.data||[];if(c.classList.add(`hidden`),!u.length){l.innerHTML=`<div class="glass rounded-2xl p-4 text-sm text-muted-foreground">No voice clones yet. Create your first above.</div>`;return}l.innerHTML=u.map(e=>`<div class="glass rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center flex-shrink-0">🎙</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium truncate">${i(e.name)}</div>
+            <div class="text-xs text-muted-foreground">${i(e.language||``)} · ${i(e.gender||``)} · ${i(e.status||`processing`)} · ${t(e._created_at)}</div>
+          </div>
+          ${e.status===`ready`?`<span class="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">Ready</span>`:``}
+        </div>`).join(``)})();

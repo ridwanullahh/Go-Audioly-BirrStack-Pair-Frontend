@@ -1,0 +1,8 @@
+import{a as e,i as t,o as n,p as r}from"./api.CWUr5Awq.js";import{t as i}from"./auth-guard.B8SdfO0o.js";i();var a=document.getElementById(`pl-status`),o=document.getElementById(`pl-grid`),s=document.getElementById(`pl-create-form`);async function c(){try{let r=await n(`/api/playlists/list`),i=r?.playlists||r||[];if(a.classList.add(`hidden`),!i.length){o.innerHTML=`<div class="glass rounded-2xl p-6 text-sm text-muted-foreground sm:col-span-2">No playlists yet — create one above.</div>`;return}o.innerHTML=i.map(n=>`<a href="/playlists/view?id=${encodeURIComponent(n.id)}" class="glass rounded-2xl p-4 flex items-center gap-3 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">♪</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-medium truncate">${t(n.name)}</div>
+              <div class="text-xs text-muted-foreground">${n.audioIds?.length||n.itemCount||0} items · ${n.isPublic?`Public`:`Private`} · ${e(n._created_at)}</div>
+            </div>
+            <span class="text-muted-foreground">›</span>
+          </a>`).join(``)}catch(e){a.classList.remove(`animate-pulse`),a.innerHTML=`Could not load playlists from the fleet API: ${t(e.message)}`}}s?.addEventListener(`submit`,async e=>{e.preventDefault();let n=document.getElementById(`pl-name`),i=(n.value||``).trim();if(!i)return;let o=document.getElementById(`pl-create-btn`);o.disabled=!0;try{await r(`/api/playlists/create`,{name:i,description:``,isPublic:!1}),n.value=``,await c()}catch(e){a.classList.remove(`hidden`),a.innerHTML=`Create failed: ${t(e.message)}`}finally{o.disabled=!1}}),c();

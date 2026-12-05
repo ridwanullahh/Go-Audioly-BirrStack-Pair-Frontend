@@ -1,0 +1,8 @@
+import{a as e,g as t,i as n}from"./api.CWUr5Awq.js";import{t as r}from"./auth-guard.B8SdfO0o.js";r();var i=document.getElementById(`lib-status`),a=document.getElementById(`lib-grid`),o=await t(`/api/audio/list`);if(!o.ok)i.classList.remove(`animate-pulse`),i.innerHTML=`Your audio library is served live by the fleet API. The audio listing endpoint ({API_BASE}/api/audio/list) is not reachable right now (${n(o.error)}), so nothing is baked into this page. You can still <a href="/create" class="text-primary hover:underline">create a conversion</a> — it will run against the fleet live.`;else{let t=o.data?.audio||o.data||[];i.classList.add(`hidden`),t.length?a.innerHTML=t.map(t=>`<a href="/play/?id=${encodeURIComponent(t.id)}" class="glass rounded-2xl p-4 flex items-center gap-3 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center flex-shrink-0">▶</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-medium truncate">${n(t.title||`Untitled`)}</div>
+              <div class="text-xs text-muted-foreground">${e(t._created_at)}${t.duration?` · `+t.duration:``}</div>
+            </div>
+            ${t.isPublic?`<span class="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">Public</span>`:``}
+          </a>`).join(``):a.innerHTML=`<div class="glass rounded-2xl p-6 text-sm text-muted-foreground">No audio yet. <a href="/create" class="text-primary hover:underline">Create your first conversion →</a></div>`}
